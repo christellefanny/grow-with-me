@@ -44,6 +44,7 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
 
 .todo-quick{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.todo-quick input{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fffdf9;color:var(--ink);outline:none}.todo-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.todo-form .wide{grid-column:1/-1}.todo-form input,.todo-form select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fffdf9;color:var(--ink);outline:none}.todo-list{display:grid;gap:10px}.todo-item{display:flex;gap:10px;align-items:flex-start}.todo-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--accent2);background:white;cursor:pointer;flex:0 0 auto;margin-top:2px}.todo-item.done{opacity:.55}.todo-item.done .todo-title{text-decoration:line-through}.todo-content{flex:1;min-width:0}.todo-title{font-weight:800;color:var(--indigo);line-height:1.35}.todo-meta{font-size:12px;color:var(--muted);margin-top:4px}.todo-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.badge-now{display:inline-block;background:#ffe3dd;color:#a53a2e;border-radius:999px;padding:3px 7px;font-size:10px;font-weight:800;margin-left:5px}.todo-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:white;font-size:10px;margin-left:3px;vertical-align:top}
 @media(max-width:520px){.todo-form{grid-template-columns:1fr}.todo-form .wide{grid-column:auto}.todo-quick{grid-template-columns:1fr}.nav button{font-size:10px}}
+.avatar,.kid-badge.family{font-size:24px}.kid-row h4,.profile h3,.activity,.todo-meta{overflow-wrap:anywhere}.kid-row>div:last-child{min-width:0}.profile-names label{display:grid;gap:5px;margin:12px 0;color:var(--indigo);font-size:14px;font-weight:700}.profile-names input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf9;color:var(--ink)}.profile-names .notice{line-height:1.5}
 .install-banner{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,#fff2bf,#ffd6e1);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 16px 8px;box-shadow:var(--shadow)}.install-banner.show{display:flex}.install-banner .install-copy{flex:1}.install-banner b{display:block;color:var(--indigo);font-size:13px}.install-banner span{font-size:11px;color:var(--muted)}
 </style>
 </head>
@@ -51,7 +52,7 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
 <div class="app">
 <header>
   <div class="brand"><h1>Grow With Me 🌱</h1><p>Small moments. Big growth.</p></div>
-  <div class="avatar" aria-label="Black family of five with one girl and two boys"><span class="fam-emoji">👨🏿</span><span class="fam-emoji">👩🏿</span><span class="fam-emoji">👧🏿</span><span class="fam-emoji">👦🏿</span><span class="fam-emoji">👶🏿</span></div>
+  <div class="avatar" aria-hidden="true">🌱</div>
 </header>
 <div id="installBanner" class="install-banner"><div class="install-copy"><b>Put Grow With Me on your Home Screen</b><span>Open it like a normal app — no browser tabs.</span></div><button class="btn small primary" id="installBtn" onclick="installPWA()">Install</button><button class="btn small ghost" onclick="dismissInstall()">Later</button></div>
 
@@ -73,7 +74,7 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
   <div class="card family-card">
     <b>💬 “Maman, can we do...?”</b>
     <div class="todo-quick">
-      <input id="quickTodoText" placeholder="Example: Build the LEGO castle with Liam" onkeydown="if(event.key==='Enter')quickAddTodo()" />
+      <input id="quickTodoText" placeholder="Example: Build a LEGO castle" onkeydown="if(event.key==='Enter')quickAddTodo()" />
       <button class="btn primary" onclick="quickAddTodo()">+ Save for later</button>
     </div>
     <div class="notice">Quick saves go to your To‑Dos. You can add a child and reminder there.</div>
@@ -81,7 +82,7 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
 
   <div class="section-title"><h3>Quick observation</h3><span class="tiny">10 seconds is enough</span></div>
   <div class="card">
-    <textarea id="observationText" placeholder="What did you notice? Example: Liam kept counting the forks without help."></textarea>
+    <textarea id="observationText" placeholder="What did you notice? Example: Counted the forks without help."></textarea>
     <div class="obs-actions"><button class="btn" id="micBtn" onclick="startVoice()">🎤 Speak</button><button class="btn primary" onclick="saveObservation()">Save note</button></div>
     <div class="notice">Saved only on this device in this MVP.</div>
   </div>
@@ -89,6 +90,16 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
 
 <section id="kids" class="tab">
   <div class="hero"><h2>Your kids</h2><p>Keep the focus on interests, independence, and growth — not scores.</p></div>
+  <details class="card profile-names">
+    <summary>Personalize names on this device</summary>
+    <p class="notice">Names are optional and stay in this browser. To reconnect progress from an older version, enter the previous name in its original profile once. You can change the display name afterward.</p>
+    <form id="profileNamesForm" autocomplete="off">
+      <label>Child 1 · Independent learning<input id="name-child-1" type="text" maxlength="40" autocapitalize="words" /></label>
+      <label>Child 2 · Building foundations<input id="name-child-2" type="text" maxlength="40" autocapitalize="words" /></label>
+      <label>Child 3 · Hands-on exploration<input id="name-child-3" type="text" maxlength="40" autocapitalize="words" /></label>
+      <button class="btn primary" type="submit">Save names</button>
+    </form>
+  </details>
   <div id="profiles"></div>
   <div class="section-title"><h3>Recent observations</h3><button class="btn small ghost" onclick="clearObservations()">Clear</button></div>
   <div id="observationList"></div>
@@ -114,7 +125,7 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
   <div class="card">
     <div class="todo-form">
       <div class="wide"><input id="todoText" placeholder="What did they ask you to do?" /></div>
-      <select id="todoKid"><option value="Family">Family / anyone</option><option value="Gabrielle">Gabrielle</option><option value="Liam">Liam</option><option value="Austen">Austen</option></select>
+      <select id="todoKid" aria-label="Who asked?"><option value="Family">Family / anyone</option></select>
       <select id="todoWhen" onchange="toggleCustomReminder()"><option value="none">No reminder</option><option value="1h">In 1 hour</option><option value="tonight">Tonight at 7 PM</option><option value="tomorrow">Tomorrow at 6 PM</option><option value="custom">Pick date & time</option></select>
       <input id="todoCustom" class="wide" type="datetime-local" style="display:none" />
       <button class="btn primary wide" onclick="addTodo()">+ Add request</button>
@@ -145,31 +156,91 @@ textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:
 </div>
 <script>
 const kids=[
- {id:'gabrielle',name:'Gabrielle',stage:'Elementary',emoji:'👧🏾',cls:'g',chips:['Reading & writing','Math reasoning','Independence','Longer projects']},
- {id:'liam',name:'Liam',stage:'Primary',emoji:'👦🏾',cls:'l',chips:['Practical life','Early math','Language','Sensorial']},
- {id:'austen',name:'Austen',stage:'Early Montessori',emoji:'🧒🏾',cls:'a',chips:['Movement','Matching & sorting','Language','Practical life']}
+ {id:'child-1',label:'Child 1',stage:'Independent learning',emoji:'🌻',cls:'g',chips:['Reading & writing','Math reasoning','Independence','Longer projects']},
+ {id:'child-2',label:'Child 2',stage:'Building foundations',emoji:'🌿',cls:'l',chips:['Practical life','Early math','Language','Sensorial']},
+ {id:'child-3',label:'Child 3',stage:'Hands-on exploration',emoji:'🌱',cls:'a',chips:['Movement','Matching & sorting','Language','Practical life']}
 ];
 
+// Device-local names and optional aliases for records from earlier installs.
+const profileKey='gwm_profile_names_v2';
+function readArray(key){
+ try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}
+ catch{return [];}
+}
+function readProfiles(){
+ try{const value=JSON.parse(localStorage.getItem(profileKey)||'{}');return value && typeof value==='object' ? value : {};}
+ catch{return {};}
+}
+let profileSettings=readProfiles();
+const lookupKid=id=>kids.find(k=>k.id===id);
+const normalizedName=name=>typeof name==='string'?name.trim().toLowerCase():'';
+function kidName(id){
+ const k=lookupKid(id);
+ const name=profileSettings[id]?.name;
+ return typeof name==='string'&&name ? name : k.label;
+}
+function resolveProfile(id){
+ if(lookupKid(id))return id;
+ if(typeof id!=='string'||id==='Family')return null;
+ const name=normalizedName(id);
+ return kids.find(k=>profileSettings[k.id]?.previous===name)?.id||null;
+}
+function todoKidName(id){
+ const profile=resolveProfile(id);
+ return profile?kidName(profile):(typeof id==='string'&&id?id:'Family');
+}
+function activityText(value,useNames=true){
+ return value.replace(/\{(child-[123])\}/g,(_,id)=>useNames?kidName(id):lookupKid(id).label);
+}
+function updateNameControls(){
+ const select=document.getElementById('todoKid');
+ const selected=select.value;
+ select.replaceChildren(new Option('Family / anyone','Family'),...kids.map(k=>new Option(kidName(k.id),k.id)));
+ select.value=lookupKid(selected)?selected:'Family';
+ kids.forEach(k=>document.getElementById('name-'+k.id).value=profileSettings[k.id]?.name||'');
+}
+function saveProfileNames(event){
+ event.preventDefault();
+ const legacy=new Set([...readArray('gwm_completed').map(x=>x?.id),...getTodos().map(x=>x?.kid)]
+   .filter(id=>typeof id==='string'&&!lookupKid(id)&&id!=='Family').map(normalizedName));
+ const next={};
+ const reserved=new Set(kids.map(k=>profileSettings[k.id]?.previous).filter(Boolean));
+ for(const k of kids){
+  const name=document.getElementById('name-'+k.id).value.trim();
+  const normalized=normalizedName(name);
+  let previous=profileSettings[k.id]?.previous||'';
+  if(!previous&&legacy.has(normalized)&&!reserved.has(normalized)){
+   previous=normalized;reserved.add(normalized);
+  }
+  next[k.id]={name,previous};
+ }
+ try{localStorage.setItem(profileKey,JSON.stringify(next));}
+ catch{toast('This browser could not save names');return;}
+ profileSettings=next;
+ updateNameControls();renderProfiles();renderKidActivities();renderFamily();renderTodos();
+ toast('Names saved on this device');
+}
+
 const activities={
- gabrielle:{
+ 'child-1':{
   home:{5:['Write three words that describe something in the room.','Estimate how many spoons are in the drawer, then count them.'],15:['Help plan one part of dinner and write the ingredients.','Measure a household object in inches and centimeters and compare.'],30:['Pick a recipe and help scale one ingredient up or down.','Write a short “how it works” explanation for a household object.'],60:['Choose a family question to research, then teach everyone one thing you learned.','Plan and help cook one simple dish from start to finish.']},
   outside:{5:['Find three different leaf shapes and describe how they differ.'],15:['Make a quick nature journal entry with one sketch and three observations.'],30:['Photograph five signs of seasonal change and explain each one.'],60:['Map a short neighborhood walk and record plants, signs, landmarks, or patterns you notice.']},
   errand:{5:['Estimate the total cost of two items before checking the price.'],15:['Use a $10 mini-budget to compare two choices and explain which is the better value.'],30:['Help build a mini shopping list by category and find the items independently.'],60:['Help compare unit prices and make one budget-conscious choice for the family.']},
   bedtime:{5:['Tell me one thing you learned today and one thing you still wonder about.'],15:['Read together, then summarize the chapter in your own words.'],30:['Write or dictate a short story inspired by something that happened today.'],60:['Read, discuss, and draw a scene or idea from the book.']},
   low:{5:['From the couch: bring me something that is symmetrical and explain why.'],15:['Choose any object nearby and give me five clues so I can guess it.'],30:['Build something with LEGO or blocks that can hold a book.'],60:['Choose a quiet project: puzzle, drawing, reading, or building, then tell me about it.']}
  },
- liam:{
+ 'child-2':{
   home:{5:['Count the forks needed for dinner and set them out.','Sort clean socks into pairs.'],15:['Match socks, count the pairs, and put them away.','Pour water into cups for the family with as little spilling as possible.'],30:['Help wash and cut a soft fruit with a child-safe tool, then count the pieces.','Sort pantry items by type, size, or color.'],60:['Help prepare a simple snack from beginning to cleanup.']},
   outside:{5:['Find something smooth, rough, and bumpy.'],15:['Count five birds, cars, flowers, or trees and compare which group is biggest.'],30:['Collect safe natural objects and sort them by size, color, or texture.'],60:['Go on a shape hunt and photograph circles, rectangles, triangles, and squares.']},
   errand:{5:['Find three items that start with the same letter sound.'],15:['Help find five items from the list and count them into the cart.'],30:['Look for numbers on signs and packages and name the ones you know.'],60:['Help sort groceries by where they belong: fridge, freezer, pantry.']},
   bedtime:{5:['Name three things you did today in order.'],15:['Read a short book and retell the beginning, middle, and end.'],30:['Make up a story together, taking turns one sentence at a time.'],60:['Choose several books and make a cozy family reading hour.']},
   low:{5:['Bring me three objects that start with different letter sounds.'],15:['Sort 10 small safe objects by color or size while I watch.'],30:['Do a puzzle or matching game and explain your choices.'],60:['Choose a calm shelf activity and complete it independently.']}
  },
- austen:{
+ 'child-3':{
   home:{5:['Carry one napkin to each seat at the table.','Match lids to their containers.'],15:['Sort spoons and forks into two groups.','Transfer dry cereal from one bowl to another with a spoon.'],30:['Help wipe a low table, then put the cloth away.','Match clean socks and carry them to the right room.'],60:['Help make a simple snack: wash, carry, pour, and clean up.']},
   outside:{5:['Find something red, green, yellow, and brown.'],15:['Collect three safe leaves and sort them big / small.'],30:['Walk and name things you see: tree, car, bird, flower, house.'],60:['Play a slow nature scavenger hunt with colors, textures, and sounds.']},
   errand:{5:['Find something red and something blue.'],15:['Help place three light items in the cart.'],30:['Name or point to five foods you recognize.'],60:['Help carry light groceries inside and sort a few by pantry or fridge.']},
-  bedtime:{5:['Point to and name five body parts.'],15:['Read a picture book and let Austen point to named objects.'],30:['Sing two songs with motions and repeat favorite words.'],60:['Quiet books, simple puzzles, and a bedtime sorting activity.']},
+  bedtime:{5:['Point to and name five body parts.'],15:['Read a picture book and let {child-3} point to named objects.'],30:['Sing two songs with motions and repeat favorite words.'],60:['Quiet books, simple puzzles, and a bedtime sorting activity.']},
   low:{5:['Bring me something soft, something hard, and something small.'],15:['Match a few socks or lids while I sit nearby.'],30:['Stack blocks or cups and knock them down, then rebuild.'],60:['Rotate between books, blocks, and a simple matching activity.']}
  }
 };
@@ -177,7 +248,7 @@ const activities={
 
 
 const extraActivities={
- gabrielle:{
+ 'child-1':{
   home:{
    5:['Choose five objects and put them in alphabetical order by name.','Estimate the length of the table, then check with a ruler or tape measure.','Write one thoughtful question you could ask someone at dinner.'],
    15:['Make a tiny household inventory: choose one drawer, group what is inside, and count each group.','Read a short recipe or package label and explain what the measurements mean.','Pick one room and sketch a simple map of it from above.'],
@@ -204,7 +275,7 @@ const extraActivities={
    30:['Design a board game on paper with a goal, rules, and a simple path.','Build a quiet LEGO model from your own plan instead of instructions.','Choose a puzzle, logic game, or independent reading challenge and work beside me.'],
    60:['Make an independent project box: drawing, writing, building, puzzle, or research, then share the result.','Create a family trivia game with questions you write yourself.','Plan a future outing on paper: what to bring, what it might cost, and what you hope to learn.']}
  },
- liam:{
+ 'child-2':{
   home:{
    5:['Use tongs to move five safe objects from one bowl to another.','Put five objects in order from smallest to largest.','Find three objects that begin with the same sound.'],
    15:['Practice folding two washcloths or small towels carefully.','Make a simple repeating pattern with utensils, blocks, or colored objects.','Count out the exact number of plates, cups, and napkins needed for the family.'],
@@ -231,7 +302,7 @@ const extraActivities={
    30:['Work on a puzzle, then tell me how you figured out one tricky piece.','Build a tower with a rule, such as alternating big and small blocks.','Trace simple shapes or letters in sand, flour, or on paper.'],
    60:['Choose three calm work choices and move through them independently: puzzle, matching, drawing, or building.','Make a simple sorting station with buttons, blocks, or safe household objects.','Do a quiet practical-life session: folding, transferring, matching, and shelf cleanup.']}
  },
- austen:{
+ 'child-3':{
   home:{
    5:['Put three spoons into a drawer one at a time.','Carry two washcloths to the laundry basket.','Open and close a few easy containers and match their lids.'],
    15:['Pour a small amount of water from a little pitcher into a cup over a tray.','Move large dry beans or pom-poms between bowls with a spoon while supervised.','Put five familiar objects into a basket when I name them.'],
@@ -241,7 +312,7 @@ const extraActivities={
    5:['Touch something rough, something smooth, and something soft.','Find one big thing and one little thing.','Listen and point when you hear a bird, car, or other sound.'],
    15:['Collect or point to three safe natural objects and compare big/small.','Walk and name colors you see along the way.','Practice stop/go, fast/slow, and high/low with movement.'],
    30:['Carry a small bucket and collect safe fallen natural items, then empty and sort them.','Do a slow sensory walk: notice one sound, one smell, one color, and one texture.','Water outdoor plants with a small watering can.'],
-   60:['Have outdoor practical-life time: watering, sweeping, carrying, digging, and observing.','Explore a park slowly and let Austen choose what to stop and investigate.','Make a simple movement course with stepping, balancing, carrying, and throwing.']},
+   60:['Have outdoor practical-life time: watering, sweeping, carrying, digging, and observing.','Explore a park slowly and let {child-3} choose what to stop and investigate.','Make a simple movement course with stepping, balancing, carrying, and throwing.']},
   errand:{
    5:['Point to something round and something square.','Find a package with a picture of a fruit.','Help hold one lightweight item until it goes in the cart.'],
    15:['Find three colors I name while we shop.','Put two or three lightweight groceries into the cart when handed to you.','Name familiar foods as we pass them.'],
@@ -249,14 +320,14 @@ const extraActivities={
    60:['Be a little shopping helper: carry a tiny bag, place safe items in the cart, and help put them away at home.','Do a slow grocery vocabulary walk, naming foods, colors, shapes, and simple categories.','Help sort a few unpacked groceries into fridge, counter, or pantry with close supervision.']},
   bedtime:{
    5:['Choose between two books and carry your choice to the reading spot.','Name three animals and make their sounds.','Point to eyes, ears, nose, mouth, hands, and feet.'],
-   15:['Read a repetitive picture book and pause so Austen can fill in a familiar word or sound.','Match two or three bedtime objects to where they belong.','Sing a finger-play song with simple motions.'],
+   15:['Read a repetitive picture book and pause so {child-3} can fill in a familiar word or sound.','Match two or three bedtime objects to where they belong.','Sing a finger-play song with simple motions.'],
    30:['Look through a picture book slowly and name or point to familiar objects.','Do a quiet two-step routine: choose pajamas, then put dirty clothes in the hamper.','Use animal or family figures to act out a tiny story together.'],
    60:['Rotate through quiet books, simple matching, large-piece puzzles, and a short song routine.','Make bedtime practical life part of the activity: hamper, pajamas, book choice, lights, and cleanup.','Spend a slow hour with picture books, naming games, and simple puzzles without rushing.']},
   low:{
    5:['Bring me one shoe, one sock, and one book.','Put three blocks into a basket.','Match two easy lids to their containers.'],
    15:['Stack cups, nest bowls, or build a short block tower beside me.','Move large safe objects from one basket to another.','Look through a board book and point when I name pictures.'],
    30:['Do a simple inset puzzle or shape sorter independently nearby.','Match a few socks, animal figures, or picture pairs.','Make a quiet basket with blocks, cups, and two favorite books.'],
-   60:['Cycle through calm choices: board books, stacking, matching, puzzle, and practical-life carrying.','Set up a low-effort Montessori basket with three familiar activities and let Austen choose the order.','Do quiet floor play beside me with simple sorting, nesting, and language naming.']}
+   60:['Cycle through calm choices: board books, stacking, matching, puzzle, and practical-life carrying.','Set up a low-effort Montessori basket with three familiar activities and let {child-3} choose the order.','Do quiet floor play beside me with simple sorting, nesting, and language naming.']}
  }
 };
 
@@ -268,37 +339,37 @@ function getActivityPool(id,context,time){
 
 const familyActivityOptions={
  home:{
-  5:['Family table reset: Gabrielle counts and checks what is missing, Liam sets forks or cups, and Austen places napkins.','Quick sorting team: Gabrielle creates categories, Liam sorts and counts, Austen matches obvious pairs.','Five-minute tidy race: each child gets one real job at their level, then everyone checks the room together.'],
-  15:['Kitchen team: Gabrielle reads or measures, Liam counts and pours, Austen carries or sorts. Use whatever meal you are already making.','Snack station: Gabrielle reads or portions, Liam counts pieces, Austen carries napkins or cups.','Plant-care team: Gabrielle checks what plants need, Liam waters carefully, Austen carries the small watering can or wipes drips.'],
-  30:['Laundry lab: Gabrielle sorts by person or category, Liam matches socks and counts pairs, Austen carries small items and matches easy pairs.','Family cleaning work: Gabrielle chooses and sequences jobs, Liam wipes or sorts, Austen dusts a low surface.','Build-and-test challenge: Gabrielle plans, Liam builds and counts pieces, Austen stacks and explores alongside.'],
-  60:['Cook together: Gabrielle helps plan and measure, Liam washes and counts, Austen carries, pours pre-measured ingredients, and cleans small spills.','Family practical-life hour: laundry, table care, plant care, and simple food prep, with each child owning one real responsibility.','Create a family project: Gabrielle plans and records, Liam sorts and builds, Austen carries and matches while everyone works toward one shared result.']},
+  5:['Family table reset: {child-1} counts and checks what is missing, {child-2} sets forks or cups, and {child-3} places napkins.','Quick sorting team: {child-1} creates categories, {child-2} sorts and counts, {child-3} matches obvious pairs.','Five-minute tidy race: each child gets one real job at their level, then everyone checks the room together.'],
+  15:['Kitchen team: {child-1} reads or measures, {child-2} counts and pours, {child-3} carries or sorts. Use whatever meal you are already making.','Snack station: {child-1} reads or portions, {child-2} counts pieces, {child-3} carries napkins or cups.','Plant-care team: {child-1} checks what plants need, {child-2} waters carefully, {child-3} carries the small watering can or wipes drips.'],
+  30:['Laundry lab: {child-1} sorts by person or category, {child-2} matches socks and counts pairs, {child-3} carries small items and matches easy pairs.','Family cleaning work: {child-1} chooses and sequences jobs, {child-2} wipes or sorts, {child-3} dusts a low surface.','Build-and-test challenge: {child-1} plans, {child-2} builds and counts pieces, {child-3} stacks and explores alongside.'],
+  60:['Cook together: {child-1} helps plan and measure, {child-2} washes and counts, {child-3} carries, pours pre-measured ingredients, and cleans small spills.','Family practical-life hour: laundry, table care, plant care, and simple food prep, with each child owning one real responsibility.','Create a family project: {child-1} plans and records, {child-2} sorts and builds, {child-3} carries and matches while everyone works toward one shared result.']},
  outside:{
-  5:['Color sprint: Gabrielle finds unusual shades, Liam counts colors, Austen finds red, yellow, green, and brown.','Sound stop: everyone stays quiet for one minute, then shares or points to what they heard.','Shape hunt: Gabrielle finds complex shapes or symmetry, Liam finds basic shapes, Austen finds round or square things.'],
-  15:['Nature hunt: Gabrielle records five observations, Liam sorts what he sees into categories, Austen finds colors and textures.','Tree study: Gabrielle sketches and labels, Liam counts leaves or branches, Austen touches bark and finds big/small.','Movement trail: Gabrielle follows a route, Liam practices direction words, Austen practices stop/go and balancing.'],
-  30:['Neighborhood walk: Gabrielle photographs five interesting things, Liam counts signs or trees, Austen names objects and sounds.','Nature sorting walk: Gabrielle invents categories, Liam groups safe finds, Austen matches by color or size.','Garden-care session: Gabrielle checks needs, Liam waters or weeds with help, Austen carries tools or waters a small area.'],
-  60:['Park exploration: let each child choose one thing to investigate at their own level, then everyone shares one discovery.','Family nature journal outing: Gabrielle records, Liam draws/counts, Austen collects sensory observations through pointing and naming.','Outdoor practical-life hour: sweeping, watering, carrying, digging, observing, and a simple picnic cleanup.']},
+  5:['Color sprint: {child-1} finds unusual shades, {child-2} counts colors, {child-3} finds red, yellow, green, and brown.','Sound stop: everyone stays quiet for one minute, then shares or points to what they heard.','Shape hunt: {child-1} finds complex shapes or symmetry, {child-2} finds basic shapes, {child-3} finds round or square things.'],
+  15:['Nature hunt: {child-1} records five observations, {child-2} sorts what they see into categories, {child-3} finds colors and textures.','Tree study: {child-1} sketches and labels, {child-2} counts leaves or branches, {child-3} touches bark and finds big/small.','Movement trail: {child-1} follows a route, {child-2} practices direction words, {child-3} practices stop/go and balancing.'],
+  30:['Neighborhood walk: {child-1} photographs five interesting things, {child-2} counts signs or trees, {child-3} names objects and sounds.','Nature sorting walk: {child-1} invents categories, {child-2} groups safe finds, {child-3} matches by color or size.','Garden-care session: {child-1} checks needs, {child-2} waters or weeds with help, {child-3} carries tools or waters a small area.'],
+  60:['Park exploration: let each child choose one thing to investigate at their own level, then everyone shares one discovery.','Family nature journal outing: {child-1} records, {child-2} draws/counts, {child-3} collects sensory observations through pointing and naming.','Outdoor practical-life hour: sweeping, watering, carrying, digging, observing, and a simple picnic cleanup.']},
  errand:{
-  5:['Store challenge: Gabrielle finds the best value, Liam finds the item, Austen spots a color or picture on the package.','Quick list mission: Gabrielle reads the next item, Liam helps locate it, Austen carries or points to it.','Number hunt: Gabrielle finds prices, Liam identifies familiar numbers, Austen finds one or two colors.'],
-  15:['Mini shopping team: Gabrielle reads the list, Liam counts items, Austen puts a few light items into the cart.','Produce mission: Gabrielle compares price or weight, Liam counts pieces, Austen names or chooses between two foods.','Checkout prep: Gabrielle organizes categories, Liam counts a few items, Austen places one lightweight item on the belt.'],
-  30:['Budget game: Gabrielle works with prices, Liam counts and sorts, Austen identifies foods, colors, or shapes.','Shopping-list teamwork: Gabrielle manages the list, Liam checks quantities, Austen matches pictures or familiar foods.','Store scavenger hunt: each child gets clues matched to their level while you complete the real errand.'],
-  60:['Family errand mission: give each child one real responsibility from list-making through carrying groceries inside.','Meal mission: Gabrielle tracks budget, Liam counts ingredients, Austen helps choose and carry safe items, then everyone helps unpack.','Full practical-life errand: list, shop, checkout, carry, sort, and put away with real age-appropriate jobs for everyone.']},
+  5:['Store challenge: {child-1} finds the best value, {child-2} finds the item, {child-3} spots a color or picture on the package.','Quick list mission: {child-1} reads the next item, {child-2} helps locate it, {child-3} carries or points to it.','Number hunt: {child-1} finds prices, {child-2} identifies familiar numbers, {child-3} finds one or two colors.'],
+  15:['Mini shopping team: {child-1} reads the list, {child-2} counts items, {child-3} puts a few light items into the cart.','Produce mission: {child-1} compares price or weight, {child-2} counts pieces, {child-3} names or chooses between two foods.','Checkout prep: {child-1} organizes categories, {child-2} counts a few items, {child-3} places one lightweight item on the belt.'],
+  30:['Budget game: {child-1} works with prices, {child-2} counts and sorts, {child-3} identifies foods, colors, or shapes.','Shopping-list teamwork: {child-1} manages the list, {child-2} checks quantities, {child-3} matches pictures or familiar foods.','Store scavenger hunt: each child gets clues matched to their level while you complete the real errand.'],
+  60:['Family errand mission: give each child one real responsibility from list-making through carrying groceries inside.','Meal mission: {child-1} tracks budget, {child-2} counts ingredients, {child-3} helps choose and carry safe items, then everyone helps unpack.','Full practical-life errand: list, shop, checkout, carry, sort, and put away with real age-appropriate jobs for everyone.']},
  bedtime:{
-  5:['Three good things: each child shares or points to something they enjoyed. Keep it short.','One wonder each: Gabrielle explains a question, Liam asks or answers one simple question, Austen points or names something interesting.','Memory chain: each person adds one thing that happened today in order.'],
-  15:['Family read-aloud: Gabrielle predicts, Liam retells, Austen points to pictures and names objects.','Poetry or rhyme night: Gabrielle reads a short poem, Liam finds rhymes, Austen joins repeated sounds or motions.','Picture-talk night: Gabrielle tells a detailed story from one illustration, Liam names actions, Austen points to familiar objects.'],
-  30:['Story circle: Gabrielle starts the story, Liam adds what happens next, Austen contributes a word, sound, or character.','Family mini-book: Gabrielle writes, Liam dictates or draws, Austen adds a picture or sticker.','Read-and-create: read one book, then Gabrielle writes or draws a response, Liam retells, Austen acts out or points to favorite parts.'],
-  60:['Cozy reading night with age-appropriate books and one simple conversation about what everyone noticed.','Family literacy hour: independent reading for Gabrielle, shared reading for Liam, picture books for Austen, then a short family share.','Slow bedtime project: books, drawing, storytelling, and one calm practical-life routine such as folding or preparing clothes for tomorrow.']},
+  5:['Three good things: each child shares or points to something they enjoyed. Keep it short.','One wonder each: {child-1} explains a question, {child-2} asks or answers one simple question, {child-3} points or names something interesting.','Memory chain: each person adds one thing that happened today in order.'],
+  15:['Family read-aloud: {child-1} predicts, {child-2} retells, {child-3} points to pictures and names objects.','Poetry or rhyme night: {child-1} reads a short poem, {child-2} finds rhymes, {child-3} joins repeated sounds or motions.','Picture-talk night: {child-1} tells a detailed story from one illustration, {child-2} names actions, {child-3} points to familiar objects.'],
+  30:['Story circle: {child-1} starts the story, {child-2} adds what happens next, {child-3} contributes a word, sound, or character.','Family mini-book: {child-1} writes, {child-2} dictates or draws, {child-3} adds a picture or sticker.','Read-and-create: read one book, then {child-1} writes or draws a response, {child-2} retells, {child-3} acts out or points to favorite parts.'],
+  60:['Cozy reading night with age-appropriate books and one simple conversation about what everyone noticed.','Family literacy hour: independent reading for {child-1}, shared reading for {child-2}, picture books for {child-3}, then a short family share.','Slow bedtime project: books, drawing, storytelling, and one calm practical-life routine such as folding or preparing clothes for tomorrow.']},
  low:{
-  5:['Couch scavenger hunt: each child brings one object that matches a clue you give.','You call the clues: Gabrielle solves a riddle, Liam finds by sound or shape, Austen finds by color.','Three-object challenge: each child brings something that fits a different category while you stay seated.'],
-  15:['You sit, they do: Gabrielle solves a riddle, Liam sorts objects, Austen matches colors or shapes.','Quiet basket time: Gabrielle chooses a brain challenge, Liam chooses matching or counting, Austen chooses stacking or nesting.','Family floor work near you: each child picks one independent activity and shows you when finished.'],
-  30:['Independent challenge beside you: Gabrielle builds or reads, Liam puzzles or sorts, Austen stacks or matches.','Calm project trio: Gabrielle draws or designs, Liam builds or puzzles, Austen works with blocks or a shape sorter.','Low-energy shelf rotation: choose one Montessori-style work for each child and let them repeat it without rushing.'],
-  60:['Low-energy family hour: books, puzzles, LEGO/blocks, and simple shelf work — no elaborate setup.','Quiet project hour: Gabrielle works independently, Liam cycles through two calm works, Austen explores two familiar baskets beside you.','Family choice hour: everyone chooses from books, puzzles, drawing, building, matching, or practical-life work while you supervise from one spot.']}
+  5:['Couch scavenger hunt: each child brings one object that matches a clue you give.','You call the clues: {child-1} solves a riddle, {child-2} finds by sound or shape, {child-3} finds by color.','Three-object challenge: each child brings something that fits a different category while you stay seated.'],
+  15:['You sit, they do: {child-1} solves a riddle, {child-2} sorts objects, {child-3} matches colors or shapes.','Quiet basket time: {child-1} chooses a brain challenge, {child-2} chooses matching or counting, {child-3} chooses stacking or nesting.','Family floor work near you: each child picks one independent activity and shows you when finished.'],
+  30:['Independent challenge beside you: {child-1} builds or reads, {child-2} puzzles or sorts, {child-3} stacks or matches.','Calm project trio: {child-1} draws or designs, {child-2} builds or puzzles, {child-3} works with blocks or a shape sorter.','Low-energy shelf rotation: choose one Montessori-style work for each child and let them repeat it without rushing.'],
+  60:['Low-energy family hour: books, puzzles, LEGO/blocks, and simple shelf work — no elaborate setup.','Quiet project hour: {child-1} works independently, {child-2} cycles through two calm works, {child-3} explores two familiar baskets beside you.','Family choice hour: everyone chooses from books, puzzles, drawing, building, matching, or practical-life work while you supervise from one spot.']}
 };
 const familyActivities={
- home:{5:'Family table reset: Gabrielle counts and checks what is missing, Liam sets forks or cups, and Austen places napkins.',15:'Kitchen team: Gabrielle reads or measures, Liam counts and pours, Austen carries or sorts. Use whatever meal you are already making.',30:'Laundry lab: Gabrielle sorts by person or category, Liam matches socks and counts pairs, Austen carries small items and matches easy pairs.',60:'Cook together: Gabrielle helps plan and measure, Liam washes and counts, Austen carries, pours pre-measured ingredients, and cleans small spills.'},
- outside:{5:'Color sprint: Gabrielle finds unusual shades, Liam counts colors, Austen finds red, yellow, green, and brown.',15:'Nature hunt: Gabrielle records five observations, Liam sorts what he sees into categories, Austen finds colors and textures.',30:'Neighborhood walk: Gabrielle photographs five interesting things, Liam counts signs or trees, Austen names objects and sounds.',60:'Park exploration: let each child choose one thing to investigate at their own level, then everyone shares one discovery.'},
- errand:{5:'Store challenge: Gabrielle finds the best value, Liam finds the item, Austen spots a color or picture on the package.',15:'Mini shopping team: Gabrielle reads the list, Liam counts items, Austen puts a few light items into the cart.',30:'Budget game: Gabrielle works with prices, Liam counts and sorts, Austen identifies foods, colors, or shapes.',60:'Family errand mission: give each child one real responsibility from list-making through carrying groceries inside.'},
- bedtime:{5:'Three good things: each child shares or points to something they enjoyed. Keep it short.',15:'Family read-aloud: Gabrielle predicts, Liam retells, Austen points to pictures and names objects.',30:'Story circle: Gabrielle starts the story, Liam adds what happens next, Austen contributes a word, sound, or character.',60:'Cozy reading night with age-appropriate books and one simple conversation about what everyone noticed.'},
- low:{5:'Couch scavenger hunt: each child brings one object that matches a clue you give.',15:'You sit, they do: Gabrielle solves a riddle, Liam sorts objects, Austen matches colors or shapes.',30:'Independent challenge beside you: Gabrielle builds or reads, Liam puzzles or sorts, Austen stacks or matches.',60:'Low-energy family hour: books, puzzles, LEGO/blocks, and simple shelf work — no elaborate setup.'}
+ home:{5:'Family table reset: {child-1} counts and checks what is missing, {child-2} sets forks or cups, and {child-3} places napkins.',15:'Kitchen team: {child-1} reads or measures, {child-2} counts and pours, {child-3} carries or sorts. Use whatever meal you are already making.',30:'Laundry lab: {child-1} sorts by person or category, {child-2} matches socks and counts pairs, {child-3} carries small items and matches easy pairs.',60:'Cook together: {child-1} helps plan and measure, {child-2} washes and counts, {child-3} carries, pours pre-measured ingredients, and cleans small spills.'},
+ outside:{5:'Color sprint: {child-1} finds unusual shades, {child-2} counts colors, {child-3} finds red, yellow, green, and brown.',15:'Nature hunt: {child-1} records five observations, {child-2} sorts what they see into categories, {child-3} finds colors and textures.',30:'Neighborhood walk: {child-1} photographs five interesting things, {child-2} counts signs or trees, {child-3} names objects and sounds.',60:'Park exploration: let each child choose one thing to investigate at their own level, then everyone shares one discovery.'},
+ errand:{5:'Store challenge: {child-1} finds the best value, {child-2} finds the item, {child-3} spots a color or picture on the package.',15:'Mini shopping team: {child-1} reads the list, {child-2} counts items, {child-3} puts a few light items into the cart.',30:'Budget game: {child-1} works with prices, {child-2} counts and sorts, {child-3} identifies foods, colors, or shapes.',60:'Family errand mission: give each child one real responsibility from list-making through carrying groceries inside.'},
+ bedtime:{5:'Three good things: each child shares or points to something they enjoyed. Keep it short.',15:'Family read-aloud: {child-1} predicts, {child-2} retells, {child-3} points to pictures and names objects.',30:'Story circle: {child-1} starts the story, {child-2} adds what happens next, {child-3} contributes a word, sound, or character.',60:'Cozy reading night with age-appropriate books and one simple conversation about what everyone noticed.'},
+ low:{5:'Couch scavenger hunt: each child brings one object that matches a clue you give.',15:'You sit, they do: {child-1} solves a riddle, {child-2} sorts objects, {child-3} matches colors or shapes.',30:'Independent challenge beside you: {child-1} builds or reads, {child-2} puzzles or sorts, {child-3} stacks or matches.',60:'Low-energy family hour: books, puzzles, LEGO/blocks, and simple shelf work — no elaborate setup.'}
 };
 
 let currentActs={};
@@ -310,17 +381,17 @@ function renderKidActivities(){
  const el=document.getElementById('kidActivities'); el.innerHTML='';
  kids.forEach(k=>{
   const act=currentActs[k.id]||pick(getActivityPool(k.id,getContext(),getTime())); currentActs[k.id]=act;
-  el.innerHTML+=`<div class="card"><div class="kid-row"><div class="kid-badge ${k.cls}">${k.emoji}</div><div style="flex:1"><h4>${k.name}</h4><div class="meta">${k.stage} • ${getTime()} min</div><p class="activity">${act}</p><div class="actions"><button class="btn primary" onclick="completeActivity('${k.id}')">✓ We did it</button><button class="btn" onclick="swapActivity('${k.id}')">🔄 Another</button></div></div></div></div>`;
+  el.innerHTML+=`<div class="card"><div class="kid-row"><div class="kid-badge ${k.cls}">${k.emoji}</div><div style="flex:1"><h4>${escapeHtml(kidName(k.id))}</h4><div class="meta">${k.stage} • ${getTime()} min</div><p class="activity">${escapeHtml(activityText(act))}</p><div class="actions"><button class="btn primary" onclick="completeActivity('${k.id}')">✓ We did it</button><button class="btn" onclick="swapActivity('${k.id}')">🔄 Another</button></div></div></div></div>`;
  });
 }
-function renderFamily(){const opts=familyActivityOptions[getContext()]?.[getTime()]||[familyActivities[getContext()][getTime()]];const act=pick(opts);document.getElementById('familyActivity').innerHTML=`<div class="card family-card"><div class="kid-row"><div class="kid-badge family" aria-label="Black family of five with one girl and two boys"><span class="fam-emoji">👨🏿</span><span class="fam-emoji">👩🏿</span><span class="fam-emoji">👧🏿</span><span class="fam-emoji">👦🏿</span><span class="fam-emoji">👶🏿</span></div><div><h4>Family activity</h4><div class="meta">One activity • three levels</div><p class="activity">${act}</p><div class="quote">The goal is not to make home feel like school. It is to turn ordinary family life into learning.</div></div></div></div>`}
+function renderFamily(){const opts=familyActivityOptions[getContext()]?.[getTime()]||[familyActivities[getContext()][getTime()]];const act=pick(opts);document.getElementById('familyActivity').innerHTML=`<div class="card family-card"><div class="kid-row"><div class="kid-badge family" aria-hidden="true">🤝</div><div><h4>Family activity</h4><div class="meta">One activity • three levels</div><p class="activity">${escapeHtml(activityText(act))}</p><div class="quote">The goal is not to make home feel like school. It is to turn ordinary family life into learning.</div></div></div></div>`}
 function swapActivity(id){const pool=getActivityPool(id,getContext(),getTime());let next=pick(pool);if(pool.length>1){while(next===currentActs[id]) next=pick(pool);}currentActs[id]=next;renderKidActivities();}
-function completeActivity(id){const key='gwm_completed';const arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push({id,date:new Date().toISOString(),activity:currentActs[id]});localStorage.setItem(key,JSON.stringify(arr));toast('Nice. Tiny win logged 🌱');renderWeek();}
+function completeActivity(id){const key='gwm_completed';const arr=readArray(key);arr.push({id,date:new Date().toISOString(),activity:activityText(currentActs[id],false)});localStorage.setItem(key,JSON.stringify(arr));toast('Nice. Tiny win logged 🌱');renderWeek();}
 function renderProfiles(){
- const done=JSON.parse(localStorage.getItem('gwm_completed')||'[]');
+ const done=readArray('gwm_completed');
  document.getElementById('profiles').innerHTML=kids.map(k=>{
-  const count=done.filter(x=>x.id===k.id).length; const pct=Math.min(100,25+count*8);
-  return `<div class="card"><div class="profile"><div class="kid-badge ${k.cls}">${k.emoji}</div><div><h3>${k.name}</h3><div class="meta">${k.stage}</div><div class="chips">${k.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div></div><div class="progress"><span>Learning</span><div class="bar"><i style="width:${pct}%"></i></div><span>Life skills</span><div class="bar"><i style="width:${Math.min(100,pct+8)}%"></i></div><span>Connection</span><div class="bar"><i style="width:${Math.min(100,pct+15)}%"></i></div><span>Exploring</span><div class="bar"><i style="width:${Math.max(20,pct-5)}%"></i></div></div></div>`
+  const count=done.filter(x=>resolveProfile(x.id)===k.id).length; const pct=Math.min(100,25+count*8);
+  return `<div class="card"><div class="profile"><div class="kid-badge ${k.cls}">${k.emoji}</div><div><h3>${escapeHtml(kidName(k.id))}</h3><div class="meta">${k.stage}</div><div class="chips">${k.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div></div></div><div class="progress"><span>Learning</span><div class="bar"><i style="width:${pct}%"></i></div><span>Life skills</span><div class="bar"><i style="width:${Math.min(100,pct+8)}%"></i></div><span>Connection</span><div class="bar"><i style="width:${Math.min(100,pct+15)}%"></i></div><span>Exploring</span><div class="bar"><i style="width:${Math.max(20,pct-5)}%"></i></div></div></div>`
  }).join('');
 }
 function saveObservation(){const t=document.getElementById('observationText').value.trim(); if(!t){toast('Add a quick note first');return;}const arr=JSON.parse(localStorage.getItem('gwm_notes')||'[]');arr.unshift({text:t,date:new Date().toISOString()});localStorage.setItem('gwm_notes',JSON.stringify(arr));document.getElementById('observationText').value='';toast('Observation saved');renderObservations();}
@@ -328,19 +399,19 @@ function renderObservations(){const arr=JSON.parse(localStorage.getItem('gwm_not
 function clearObservations(){localStorage.removeItem('gwm_notes');renderObservations();toast('Observations cleared')}
 function escapeHtml(s){return s.replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c]))}
 function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice dictation is not supported in this browser');return;}const r=new SR();r.lang='en-US';r.interimResults=false;r.onstart=()=>document.getElementById('micBtn').textContent='🎙️ Listening…';r.onend=()=>document.getElementById('micBtn').textContent='🎤 Speak';r.onresult=e=>{const box=document.getElementById('observationText');box.value=(box.value+' '+e.results[0][0].transcript).trim();};r.start();}
-function renderWeek(){const arr=JSON.parse(localStorage.getItem('gwm_completed')||'[]');const since=Date.now()-7*86400000;const count=arr.filter(x=>new Date(x.date).getTime()>since).length;document.getElementById('weekCount').textContent=`${count} completed`;}
+function renderWeek(){const arr=readArray('gwm_completed');const since=Date.now()-7*86400000;const count=arr.filter(x=>new Date(x.date).getTime()>since).length;document.getElementById('weekCount').textContent=`${count} completed`;}
 function renderIdeas(){const ideas=[['🍳 Practical Life','Cooking, pouring, cleaning, folding, setting the table'],['🔢 Math Everywhere','Counting, measuring, money, patterns, estimating'],['📚 Language','Reading, storytelling, sounds, vocabulary, writing'],['🌿 Nature','Weather, plants, animals, textures, observation'],['🧺 Independence','Real family jobs children can actually own'],['❤️ Connection','Short conversations, reflection, kindness, helping'],['🎨 Creativity','Drawing, building, music, open-ended making'],['🚗 Errands','Turn stores and car rides into tiny learning moments']];document.getElementById('ideaGrid').innerHTML=ideas.map(i=>`<div class="idea-card" onclick="document.getElementById('contextSelect').value='home';openTab('today',document.querySelector('[data-tab=today]'));regenerateAll();"><b>${i[0]}</b><p>${i[1]}</p></div>`).join('')}
 function openTab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='kids'){renderProfiles();renderObservations()}if(id==='week')renderWeek();if(id==='todos')renderTodos();window.scrollTo({top:0,behavior:'smooth'})}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 
-function getTodos(){return JSON.parse(localStorage.getItem('gwm_todos')||'[]')}
+function getTodos(){return readArray('gwm_todos')}
 function saveTodos(arr){localStorage.setItem('gwm_todos',JSON.stringify(arr));renderTodos();updateTodoNav();}
 function quickAddTodo(){const input=document.getElementById('quickTodoText');const text=input.value.trim();if(!text){toast('Type what they asked you first');return;}const arr=getTodos();arr.unshift({id:Date.now(),text,kid:'Family',created:new Date().toISOString(),remindAt:null,done:false,notified:false});saveTodos(arr);input.value='';toast('Saved for later 💬');}
 function toggleCustomReminder(){document.getElementById('todoCustom').style.display=document.getElementById('todoWhen').value==='custom'?'block':'none';}
 function resolveReminder(){const v=document.getElementById('todoWhen').value;const now=new Date();if(v==='none')return null;if(v==='1h')return new Date(now.getTime()+3600000).toISOString();if(v==='tonight'){const d=new Date(now);d.setHours(19,0,0,0);if(d<=now)d.setDate(d.getDate()+1);return d.toISOString();}if(v==='tomorrow'){const d=new Date(now);d.setDate(d.getDate()+1);d.setHours(18,0,0,0);return d.toISOString();}if(v==='custom'){const val=document.getElementById('todoCustom').value;return val?new Date(val).toISOString():null;}return null;}
 function addTodo(){const text=document.getElementById('todoText').value.trim();if(!text){toast('Add the request first');return;}const remindAt=resolveReminder();if(document.getElementById('todoWhen').value==='custom'&&!remindAt){toast('Pick a reminder time');return;}const arr=getTodos();arr.unshift({id:Date.now(),text,kid:document.getElementById('todoKid').value,created:new Date().toISOString(),remindAt,done:false,notified:false});saveTodos(arr);document.getElementById('todoText').value='';document.getElementById('todoWhen').value='none';document.getElementById('todoCustom').style.display='none';toast('Kid request saved');if(remindAt)requestNotificationPermission();}
 function formatReminder(iso){if(!iso)return 'No reminder';const d=new Date(iso);const now=new Date();const overdue=d<=now;return `${overdue?'Due ':'Remind '}${d.toLocaleDateString([], {month:'short',day:'numeric'})} at ${d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`;}
-function todoCard(t){const due=t.remindAt&&new Date(t.remindAt)<=new Date()&&!t.done;return `<div class="card todo-item ${t.done?'done':''}"><button class="todo-check" aria-label="Mark ${t.done?'open':'done'}" onclick="toggleTodo(${t.id})">${t.done?'✓':''}</button><div class="todo-content"><div class="todo-title">${escapeHtml(t.text)}${due?'<span class="badge-now">REMINDER</span>':''}</div><div class="todo-meta">${escapeHtml(t.kid)} • ${formatReminder(t.remindAt)}</div><div class="todo-actions">${!t.done?`<button class="btn small" onclick="snoozeTodo(${t.id},60)">⏰ +1 hour</button><button class="btn small ghost" onclick="deleteTodo(${t.id})">Delete</button>`:`<button class="btn small ghost" onclick="deleteTodo(${t.id})">Delete</button>`}</div></div></div>`;}
+function todoCard(t){const due=t.remindAt&&new Date(t.remindAt)<=new Date()&&!t.done;return `<div class="card todo-item ${t.done?'done':''}"><button class="todo-check" aria-label="Mark ${t.done?'open':'done'}" onclick="toggleTodo(${t.id})">${t.done?'✓':''}</button><div class="todo-content"><div class="todo-title">${escapeHtml(t.text)}${due?'<span class="badge-now">REMINDER</span>':''}</div><div class="todo-meta">${escapeHtml(todoKidName(t.kid))} • ${formatReminder(t.remindAt)}</div><div class="todo-actions">${!t.done?`<button class="btn small" onclick="snoozeTodo(${t.id},60)">⏰ +1 hour</button><button class="btn small ghost" onclick="deleteTodo(${t.id})">Delete</button>`:`<button class="btn small ghost" onclick="deleteTodo(${t.id})">Delete</button>`}</div></div></div>`;}
 function renderTodos(){const arr=getTodos();const open=arr.filter(t=>!t.done);const done=arr.filter(t=>t.done);document.getElementById('todoSummary').textContent=`${open.length} waiting`;document.getElementById('todoList').innerHTML=open.length?open.map(todoCard).join(''):'<div class="card empty">Nothing waiting. Your brain can clock out. 😄</div>';document.getElementById('todoDoneList').innerHTML=done.length?done.slice(0,10).map(todoCard).join(''):'<div class="card empty">Completed requests will show here.</div>';updateTodoNav();}
 function updateTodoNav(){const count=getTodos().filter(t=>!t.done).length;const badge=document.getElementById('todoNavCount');if(!badge)return;badge.textContent=count;badge.style.display=count?'inline-grid':'none';}
 function toggleTodo(id){const arr=getTodos();const t=arr.find(x=>x.id===id);if(t){t.done=!t.done;t.completed=t.done?new Date().toISOString():null;saveTodos(arr);toast(t.done?'Promise kept ❤️':'Moved back to open');}}
@@ -348,11 +419,12 @@ function deleteTodo(id){saveTodos(getTodos().filter(x=>x.id!==id));toast('Reques
 function snoozeTodo(id,mins){const arr=getTodos();const t=arr.find(x=>x.id===id);if(t){t.remindAt=new Date(Date.now()+mins*60000).toISOString();t.notified=false;saveTodos(arr);requestNotificationPermission();toast('Reminder moved 1 hour');}}
 function clearDoneTodos(){saveTodos(getTodos().filter(t=>!t.done));toast('Completed requests cleared');}
 function requestNotificationPermission(){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();}
-function checkTodoReminders(){const arr=getTodos();let changed=false;arr.forEach(t=>{if(!t.done&&t.remindAt&&!t.notified&&new Date(t.remindAt)<=new Date()){t.notified=true;changed=true;toast(`${t.kid}: ${t.text}`);if('Notification' in window&&Notification.permission==='granted'){try{new Notification('Grow With Me reminder',{body:`${t.kid}: ${t.text}`});}catch(e){}}}});if(changed){localStorage.setItem('gwm_todos',JSON.stringify(arr));renderTodos();}}
+function checkTodoReminders(){const arr=getTodos();let changed=false;arr.forEach(t=>{if(!t.done&&t.remindAt&&!t.notified&&new Date(t.remindAt)<=new Date()){t.notified=true;changed=true;toast(`${todoKidName(t.kid)}: ${t.text}`);if('Notification' in window&&Notification.permission==='granted'){try{new Notification('Grow With Me reminder',{body:`${todoKidName(t.kid)}: ${t.text}`});}catch(e){}}}});if(changed){localStorage.setItem('gwm_todos',JSON.stringify(arr));renderTodos();}}
 setInterval(checkTodoReminders,30000);
 
 document.getElementById('timeSelect').addEventListener('change',regenerateAll);document.getElementById('contextSelect').addEventListener('change',regenerateAll);
-regenerateAll();renderProfiles();renderObservations();renderWeek();renderIdeas();renderTodos();updateTodoNav();checkTodoReminders();
+document.getElementById('profileNamesForm').addEventListener('submit',saveProfileNames);
+updateNameControls();regenerateAll();renderProfiles();renderObservations();renderWeek();renderIdeas();renderTodos();updateTodoNav();checkTodoReminders();
 
 let deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{
